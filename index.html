@@ -1,0 +1,33 @@
+import React from "react";
+import { Stack } from "expo-router";
+import { Screen } from "@/components";
+import { useTheme } from "@/theme";
+import { DeckRail } from "./parts/DeckRail";
+import { Forecast } from "./parts/Forecast";
+import { NewWords } from "./parts/NewWords";
+import { ProLine } from "./parts/ProLine";
+import { QuizCard } from "./parts/QuizCard";
+import { SessionCard } from "./parts/SessionCard";
+import { TodayHeader } from "./parts/TodayHeader";
+import { WeekStreak } from "./parts/WeekStreak";
+import { WordOfDay } from "./parts/WordOfDay";
+import { useScreen } from "./useScreen";
+
+export default function TodayScreen() {
+  const { spacing } = useTheme();
+  const today = useScreen();
+  return (
+    <Screen scroll contentContainerStyle={{ paddingTop: spacing.sm, paddingBottom: spacing.xxxl, gap: spacing.xl }}>
+      <Stack.Screen options={{ headerShown: false }} />
+      <TodayHeader date={today.date} greeting={today.greeting} name={today.name} onAccount={today.openAccount} />
+      <SessionCard due={today.due} fresh={today.fresh} minutes={today.minutes} onStart={today.openReview} />
+      <WordOfDay word={today.wordOfDay} onOpen={today.openWord} />
+      <WeekStreak streak={today.streak} best={today.best} days={today.days} />
+      <NewWords words={today.newWords} status={today.status} onOpen={today.openWord} onRetry={today.retry} />
+      <QuizCard onStart={today.openQuiz} />
+      <DeckRail decks={today.decks} onOpen={today.openDeck} />
+      <Forecast days={today.forecast} />
+      <ProLine onOpen={today.openPro} />
+    </Screen>
+  );
+}
